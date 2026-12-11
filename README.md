@@ -17,9 +17,9 @@
 
 SmartEdu replaces the scattered way classes are run today — registration in chat groups, exams on paper, grades in spreadsheets — with one platform for **students, teachers and admins**. Release 1 is a **WPF desktop client** backed by an **ASP.NET Core Web API** on **Google Cloud Firestore**, secured with JWT. The repo also holds the full analysis & design set: vision & scope, use cases, business rules, SRS, SDD and test suite.
 
-| Course | Team | Timeline | Status |
-| :-- | :-- | :-- | :-- |
-| SE104 · System Analysis & Design · UIT, VNU-HCM | 3 members | Feb – Jul 2026 | Completed (Release 1) |
+| Course | Lecturer | Team | Timeline | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| SE104 · Introduction to Software Engineering (Nhập môn Công nghệ phần mềm) · UIT, VNU-HCM | M.Sc. Nguyễn Thị Thanh Trúc | 3 members | Feb – Jul 2026 | Completed (Release 1) |
 
 > Looking for the microservices version? See **[SE361 — SmartEdu Microservices](https://github.com/miyxotkem/SE361)**.
 
