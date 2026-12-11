@@ -70,7 +70,7 @@ flowchart LR
 
 The client never touches the database: every read and write goes through the Web API, which issues and validates JWTs and stores data in Firestore through the Firebase Admin SDK. Views are grouped by role and hosted in `LoginWindow`, `MainWindow`, `StudentMainWindow` and `AdminMainWindow`.
 
-<details>
+<details open>
 <summary><b>Tech stack</b></summary>
 <br />
 
@@ -85,7 +85,7 @@ The client never touches the database: every read and write goes through the Web
 
 </details>
 
-<details>
+<details open>
 <summary><b>Project structure</b></summary>
 <br />
 
