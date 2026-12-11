@@ -1,158 +1,221 @@
 <!-- HEADER BANNER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3c72,100:2a5298&height=200&section=header&text=📚%20SmartEdu%20(SE104)&fontSize=50&fontColor=ffffff&desc=E-Learning%20Platform%20for%20Course%20and%20Online%20Exam%20Management&descAlignY=75" width="100%" alt="Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3c72,100:2a5298&height=200&section=header&text=📚%20SmartEdu&fontSize=55&fontColor=ffffff&desc=E-Learning%20Platform%20for%20Courses%20and%20Online%20Exams&descAlignY=75" width="100%" alt="SmartEdu banner" />
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Course-SE104-0A66C2?style=for-the-badge" alt="Course SE104" />
+  <img src="https://img.shields.io/badge/UIT-VNU--HCM-003B73?style=for-the-badge" alt="UIT" />
   <img src="https://img.shields.io/badge/.NET-9-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9" />
-  <img src="https://img.shields.io/badge/Frontend-WPF-5C2D91?style=for-the-badge&logo=.net&logoColor=white" alt="WPF" />
-  <img src="https://img.shields.io/badge/Backend-ASP.NET%20Web%20API-68217A?style=for-the-badge&logo=dotnet&logoColor=white" alt="Web API" />
-  <img src="https://img.shields.io/badge/Database-Firebase%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firestore" />
-  <img src="https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+  <img src="https://img.shields.io/badge/Client-WPF-5C2D91?style=for-the-badge&logo=windows&logoColor=white" alt="WPF" />
+  <img src="https://img.shields.io/badge/API-ASP.NET%20Core-68217A?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core" />
+  <img src="https://img.shields.io/badge/Database-Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firestore" />
 </p>
+
+<p align="center">
+  <b>Course registration, learning content, assignments and timed online exams for students, teachers and admins.</b>
+</p>
+
+---
+
+## 📑 Table of Contents
+
+- [📖 Overview](#-overview)
+- [✨ Key Features](#-key-features)
+- [🏛️ System Architecture](#️-system-architecture)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [🧪 Testing](#-testing)
+- [📄 Documentation](#-documentation)
+- [⚠️ Known Limitations](#️-known-limitations)
+- [👨‍💻 Team](#-team)
+- [🙏 Acknowledgements](#-acknowledgements)
+- [📜 License](#-license)
 
 ---
 
 ## 📖 Overview
 
-**SE104_E-learningSystem** (project name: **SmartEdu**) is a full-stack e-learning platform built for the SE104 (System Analysis & Design) course. It digitizes course registration, learning content delivery, assignment submission/grading, and online exams for three roles — **Student**, **Teacher**, and **Admin** — replacing manual, paper-based, and fragmented classroom workflows.
+**SmartEdu** is a client–server e-learning platform that replaces scattered, paper-based classroom workflows (registration over social groups, exams on paper, grades in spreadsheets) with one system for three roles — **Student**, **Teacher** and **Admin**. Release 1 is a **WPF desktop client** talking to an **ASP.NET Core Web API**, with **Google Cloud Firestore** as the datastore and JWT-based authentication. The repo also holds the team's full analysis & design deliverables (Vision & Scope, Use Cases, Business Rules, SRS, SDD, Test Suite).
 
-Release 1 is implemented as a **WPF desktop client** talking to a dedicated **ASP.NET Core Web API** backend, with **Google Firestore** as the primary datastore and **Firebase Authentication** concepts backed by a custom **JWT** issuance flow. The repository also includes the team's complete academic documentation set (Vision & Scope, Use Cases, Business Rules, SRS, SDD, Test Suite).
+| | |
+| :--- | :--- |
+| **Course** | SE104 — System Analysis & Design (Phân tích Thiết kế Hệ thống) |
+| **University** | University of Information Technology (UIT), VNU-HCM |
+| **Type** | Team course project (3 members) |
+| **Timeline** | February – July 2026 |
+| **Status** | ✅ Completed (Release 1) |
 
 ---
 
 ## ✨ Key Features
 
 ### 👤 Accounts (all roles)
-- Email/password sign-in, registration, and password reset flow (`LoginControl`, `RegisterControl`, `ForgotPasswordControl`, `NewPassword`).
+- Sign in, register, forgot / reset / change password (`LoginControl`, `RegisterControl`, `ForgotPasswordControl`, `NewPassword`, `CurrentPassword`).
 - Profile management and in-app notifications (`ProfileManage`, `NotificationsView`).
 
 ### 🎓 Student
-- Browse and register for courses (`StudentCourseView`), view a personal dashboard (`StudentDashboardView`).
-- Take timed online exams/quizzes (`TakeQuizView`, `StudentQuizView`) and review quiz history and detailed results (`QuizHistoryView`, `QuizResultDetailView`).
+- Personal dashboard and course registration (`StudentDashboardView`, `StudentCourseView`).
+- Timed online quizzes, quiz history and detailed results (`StudentQuizView`, `TakeQuizView`, `QuizHistoryView`, `QuizResultDetailView`).
 
 ### 🧑‍🏫 Teacher
-- Create and manage courses and class rosters (`CreateCoursesView`, `MyClassesView`, `CourseDetailView`, `TeachingScheduleView`).
-- Build exams and questions, edit existing exams, and review exam reports (`CreateExamView`, `CreateExamQuestionsView`, `EditExamView`, `ExamManagementView`, `ExamReportView`, `ExamCardView`).
-- Manage assignments: create, grade, and publish grades for student submissions (server-side: `CreateAssignment`, `SubmitAssignment`, `GradeSubmission`, `PublishGrades`).
+- Create courses, manage classes and teaching schedule (`CreateCoursesView`, `MyClassesView`, `CourseDetailView`, `TeachingScheduleView`, `TeacherDashboardView`).
+- Build, edit and publish exams; view exam reports (`CreateExamView`, `CreateExamQuestionsView`, `EditExamView`, `ExamManagementView`, `ExamReportView`).
+- Export results to Excel (ClosedXML) and upload media (Cloudinary).
 
 ### 🛠️ Admin
-- Central dashboard, user management, and system settings (`AdminDashboardView`, `AdminUsersView`, `AdminSettingsView`).
+- System dashboard, user management and settings (`AdminDashboardView`, `AdminUsersView`, `AdminSettingsView`).
 
-### ⚙️ Backend API (`WebAPI_E_learning`)
-- REST controllers for **Auth**, **Users**, **Courses**, **Exams**, **Comments**, and **Notifications**.
-- **JWT Bearer authentication** issued by the API and validated on every protected endpoint.
-- **Firebase Admin SDK + Google Cloud Firestore** as the persistence layer, with a custom `FirestoreTimestampConverter` for clean JSON serialization.
-- Dockerized (`Dockerfile`) for containerized deployment.
+### ⚙️ Web API (`WebAPI_E_learning`)
+- REST controllers: `Auth`, `Users`, `Courses`, `Exams`, `Comments`, `Notifications`.
+- JWT Bearer authentication on protected endpoints; Firebase Admin SDK + Firestore persistence.
+- `Dockerfile` for container deployment.
 
 ---
 
 ## 🏛️ System Architecture
 
-The project follows a **Client-Server Architecture**:
+**Client–server**: the WPF client never touches the database directly; every read and write goes through the Web API.
 
-1. **Presentation Layer (WPF Client):** Role-based views under `Views/Student`, `Views/Teacher`, `Views/Admin`, and `Views/Common`, hosted inside role-specific windows (`StudentMainWindow`, `AdminMainWindow`, `MainWindow`, `LoginWindow`).
-2. **Application Layer (`Models`, `DTOs`, `Helpers`):** Shared domain models (`Course`, `Exam`, `ExamSubmission`, `Assignment`, `Comment`, `Notification`, `User`, etc.), request/response DTOs, and helpers such as `SecureTokenManager` and `FirestoreMock` (for local/offline testing).
-3. **Service Layer (`Services`):** Client-side services encapsulating API calls, auth, and Firebase access — `ApiService`, `AuthService`, `FirebaseService`, `NotificationService`, `DatabaseManager`.
-4. **Backend (`WebAPI_E_learning`):** ASP.NET Core Web API exposing `AuthController`, `UsersController`, `CoursesController`, `ExamsController`, `CommentsController`, and `NotificationsController`, backed by Firestore.
+```mermaid
+flowchart LR
+    subgraph Client["WPF client (.NET 9)"]
+        V["Views<br/>Student · Teacher · Admin · Common"] --> S["Services<br/>ApiService · AuthService"]
+    end
+    S -- "HTTPS + JWT" --> API["ASP.NET Core Web API<br/>Auth · Users · Courses · Exams · Comments · Notifications"]
+    API --> FS[("Google Cloud Firestore")]
+    V -. media .-> CL["Cloudinary"]
+```
+
+1. **Presentation (`Views/`):** role-based views hosted in `LoginWindow`, `MainWindow`, `StudentMainWindow`, `AdminMainWindow`.
+2. **Client services (`Services/`):** `ApiService` (HTTP calls), `AuthService`, `SecureTokenManager` (token storage), `NotificationService`.
+3. **Shared contracts (`Models/`, `DTOs/`):** domain models and request/response DTOs.
+4. **Backend (`WebAPI_E_learning/`):** controllers backed by Firestore, issuing and validating JWTs.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Component | Technology | Description |
+| Component | Technology | Notes |
 | :--- | :--- | :--- |
-| **Client** | `C#` / `WPF` (.NET 9, `net9.0-windows`) | Role-based desktop UI for Student/Teacher/Admin. |
-| **Backend API** | `ASP.NET Core` (.NET 9) | REST API secured with JWT Bearer auth. |
-| **Database** | `Google Cloud Firestore` | NoSQL document store via Firebase Admin SDK. |
-| **Auth** | `JWT` + `Firebase Auth` concepts | Token-based auth issued by the API. |
-| **File/Media** | `CloudinaryDotNet` | Media upload/management from the client. |
-| **Export** | `ClosedXML` | Excel export functionality. |
-| **Containerization** | `Docker` | `Dockerfile` for the Web API. |
-| **IDE** | `Visual Studio` | Primary development environment. |
+| **Client** | `C#` / `WPF` (`net9.0-windows`) | Role-based desktop UI |
+| **Backend** | `ASP.NET Core Web API` (`net9.0`) | `Microsoft.AspNetCore.Authentication.JwtBearer` |
+| **Database** | `Google Cloud Firestore` | via `FirebaseAdmin` + `Google.Cloud.Firestore` |
+| **Auth** | `JWT` + `Google.Apis.Auth` | Tokens issued by the API |
+| **Media** | `CloudinaryDotNet` | Image/file uploads |
+| **Export** | `ClosedXML` | Excel reports |
+| **Container** | `Docker` | `WebAPI_E_learning/Dockerfile` |
+| **IDE** | `Visual Studio 2022` | — |
 
 ---
 
 ## 📂 Project Structure
 
-*   **`Views/Student` / `Views/Teacher` / `Views/Admin` / `Views/Common` / `Views/Windows`**: Role-based WPF views and windows.
-*   **`Models`**: Shared domain entities (Course, Exam, Assignment, Comment, Notification, User, etc.).
-*   **`DTOs/Requests`, `DTOs/Responses`**: Client-server data contracts.
-*   **`Services`**: Client-side services (`ApiService`, `AuthService`, `FirebaseService`, `NotificationService`, `DatabaseManager`, `SecureTokenManager`).
-*   **`Helpers`**: Utility classes including `FirestoreMock` for offline/local testing.
-*   **`WebAPI_E_learning`**: The ASP.NET Core backend — `Controllers/`, `Models/`, `Helpers/`, Firebase credentials folder, `Dockerfile`.
-*   **`Documents/final`**: Full SE104 deliverables — Vision & Scope, Use Cases, Business Rules, SRS, SDD, Requirements, Features Backlog, Test Suite.
-*   **`Documents/template`**: Reference/template documents used to produce the final deliverables.
-*   **`Documents/test_case_suit`**: Test case suite and a Python test-case generator script.
+```text
+SE104/
+├── Views/                    # WPF views: Admin/, Student/, Teacher/, Common/, Windows/
+├── Services/                 # ApiService, AuthService, FirebaseService, NotificationService, SecureTokenManager
+├── Models/                   # Course, Exam, Assignment, Submission, User, …
+├── DTOs/                     # Requests/ and Responses/
+├── Helpers/                  # Settings, FirestoreMock (offline testing), …
+├── WebAPI_E_learning/        # ASP.NET Core backend
+│   ├── Controllers/
+│   ├── firebase/             # put firebase_json.json here (not committed)
+│   ├── appsettings.json      # Jwt section
+│   └── Dockerfile
+├── Documents/
+│   ├── final/                # Vision & Scope, Use Cases, Business Rules, SRS, SDD, backlog, test suite
+│   ├── template/             # reference templates
+│   └── test_case_suit/       # test cases + generator script
+├── short_report_SE104.md     # short project report (Vietnamese)
+└── e-learning app.sln        # WPF client solution
+```
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-*   **Visual Studio 2022** (with .NET desktop development workload) or the **.NET 9 SDK**
-*   A **Firebase project** with Firestore enabled and a service account key
-*   **Docker** (optional, for running the API in a container)
+- **.NET 9 SDK** and **Visual Studio 2022** (*.NET desktop development* workload)
+- A **Firebase project** with Firestore enabled and a service-account key
+- **Docker** (optional)
 
-### Installation & Setup
+### 1. Clone
+```bash
+git clone https://github.com/miyxotkem/SE104.git
+cd SE104
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/miyxotkem/SE104_SmartEdu.git
-   ```
+### 2. Configure the API
+- Save your Firebase service-account key as `WebAPI_E_learning/firebase/firebase_json.json` (the path is read in `Program.cs`).
+- Set the `Jwt` section (`Key`, `Issuer`, `Audience`) in `WebAPI_E_learning/appsettings.json`.
 
-2. **Configure Firebase credentials:**
-   - Place your Firebase service account JSON at `WebAPI_E_learning/firebase/firebase_json.json`.
-   - Update the Firestore project ID in `WebAPI_E_learning/Program.cs` if different from the original.
+### 3. Run the API
+```bash
+cd WebAPI_E_learning
+dotnet run --launch-profile https   # https://localhost:7243
+```
+Or build the image: `docker build -t smartedu-api WebAPI_E_learning`.
 
-3. **Configure JWT settings:**
-   - Update the `Jwt` section in `WebAPI_E_learning/appsettings.json` (`Key`, `Issuer`, `Audience`) for your environment.
+### 4. Run the WPF client
+Open `e-learning app.sln`, check `BaseUrl` in `Services/ApiService.cs` (default `https://localhost:7243/api`), then press **F5**.
 
-4. **Run the backend:**
-   ```bash
-   cd WebAPI_E_learning
-   dotnet run
-   ```
-   Or build the Docker image using the provided `Dockerfile`.
+---
 
-5. **Run the WPF client:**
-   - Open `e-learning app.sln` in Visual Studio.
-   - Set the WPF project as the Startup Project and point `ApiService` at your running API's base URL.
-   - Press `F5` to build and launch.
+## 🧪 Testing
+
+- Test cases: [`Documents/test_case_suit/TestCase_Suite_SE104.docx`](Documents/test_case_suit/TestCase_Suite_SE104.docx), generated by `generate_testcases.py` in the same folder.
+- Full test suite: [`Documents/final/SmartEdu_Test_Suite.docx`](Documents/final/SmartEdu_Test_Suite.docx).
+- `Helpers/FirestoreMock.cs` lets the client run without a live Firestore.
 
 ---
 
 ## 📄 Documentation
 
-The `Documents/` folder contains the team's full SE104 academic deliverables, including Vision & Scope, Use Case specifications, Business Rules, SRS, SDD, a Requirements spreadsheet, a Features Backlog, and a full Test Suite — alongside a short project report (`short_report_SE104.md`, `Documents/EduSmart_ShortReport.pdf`).
+| Document | Path |
+| :--- | :--- |
+| Vision & Scope | [`Documents/final/1_SmartEdu_VisionAndScope.docx`](Documents/final/1_SmartEdu_VisionAndScope.docx) |
+| Use Cases | [`Documents/final/2_SmartEdu_Use_Case.docx`](Documents/final/2_SmartEdu_Use_Case.docx) |
+| Business Rules | [`Documents/final/3_SmartEdu_BusinessRules.docx`](Documents/final/3_SmartEdu_BusinessRules.docx) |
+| SRS | [`Documents/final/4_SmartEdu_SRS.docx`](Documents/final/4_SmartEdu_SRS.docx) |
+| Requirements | [`Documents/final/5_SmartEdu_Requirements.xlsx`](Documents/final/5_SmartEdu_Requirements.xlsx) |
+| SDD | [`Documents/final/6_SmartEdu_SDD.docx`](Documents/final/6_SmartEdu_SDD.docx) |
+| Feature backlog | [`Documents/final/7_SmartEdu_Features_Backlog.csv`](Documents/final/7_SmartEdu_Features_Backlog.csv) |
+| Short report | [`short_report_SE104.md`](short_report_SE104.md) · [`Documents/EduSmart_ShortReport.pdf`](Documents/EduSmart_ShortReport.pdf) |
 
 ---
 
-## 🤝 Contributing
+## ⚠️ Known Limitations
 
-Contributions, issues, and feature requests are welcome!
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/YourFeatureName`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature/YourFeatureName`).
-5. Open a Pull Request.
+- The API base URL is a constant in `Services/ApiService.cs`; switching environments means editing code.
+- Windows-only client (WPF).
+- No automated unit tests; testing is documented and manual. The microservices successor ([SE361](https://github.com/miyxotkem/SE361)) adds automated tests.
 
 ---
 
-## 👨‍💻 Team & Collaborators
+## 👨‍💻 Team
 
-**Đinh Quang Nhật**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@PeterBrr](https://github.com/PeterBrr)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/miyxotkem"><img src="https://github.com/miyxotkem.png" width="90" alt="Hồ Thịnh Phát" /><br /><b>Hồ Thịnh Phát</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/PeterBrr"><img src="https://github.com/PeterBrr.png" width="90" alt="Đinh Quang Nhật" /><br /><b>Đinh Quang Nhật</b></a><br /><sub>Developer</sub></td>
+    <td align="center"><a href="https://github.com/innguyen"><img src="https://github.com/innguyen.png" width="90" alt="Bùi Trần Trọng Nguyên" /><br /><b>Bùi Trần Trọng Nguyên</b></a><br /><sub>Developer</sub></td>
+  </tr>
+</table>
 
-**innguyen**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@innguyen](https://github.com/innguyen)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+---
 
-**Thinh Phat Ho**  
-*Software Engineering Student @ UIT*
-* **GitHub:** [@miyxotkem](https://github.com/miyxotkem)
-* **Focus:** Full-Stack .NET, System Architecture & API Design
+## 🙏 Acknowledgements
+
+- The SE104 lecturers at the Faculty of Software Engineering, UIT, who acted as domain experts during requirements interviews.
+
+---
+
+## 📜 License
+
+This is an academic project developed for **SE104** at UIT. No open-source license has been granted: all rights reserved by the authors. Please contact the team before reusing the code.
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3c72,100:2a5298&height=100&section=footer" width="100%" alt="footer" />
+</p>
