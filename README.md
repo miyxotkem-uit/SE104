@@ -29,7 +29,7 @@
 - [🧪 Testing](#-testing)
 - [📄 Documentation](#-documentation)
 - [⚠️ Known Limitations](#️-known-limitations)
-- [👨‍💻 Team](#-team)
+- [👥 Team](#-team)
 - [🙏 Acknowledgements](#-acknowledgements)
 - [📜 License](#-license)
 
@@ -194,7 +194,7 @@ Open `e-learning app.sln`, check `BaseUrl` in `Services/ApiService.cs` (default 
 
 ---
 
-## 👨‍💻 Team
+## 👥 Team
 
 <table>
   <tr>
